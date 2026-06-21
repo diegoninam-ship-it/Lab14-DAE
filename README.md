@@ -1,73 +1,96 @@
-# React + TypeScript + Vite
+# CineSpoilerS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> E-commerce de tickets de cine construido con React 19 + Vite + TypeScript. Base escalable con UI oscura y cinematográfica.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Screenshots
 
-## React Compiler
+### Creación de proyecto e instalación de shadcn
+![Install](./screenshots/01-captura.png)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Creación de rutas
+![Routes](./screenshots/02-captura.png)
 
-## Expanding the ESLint configuration
+### Creación de layout
+![Layout](./screenshots/03-captura.png)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Homepage
+![Home](./screenshots/04-home.png)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Catálogo de películas
+![Movies](./screenshots/05-movies.png)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Búsqueda en tiempo real
+![Search](./screenshots/06-search.png)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Detalle de película
+![Detail](./screenshots/07-detail.png)
+
+### Carrito de tickets
+![Cart](./screenshots/08-cart.png)
+
+---
+
+## Tech Stack
+
+| Tecnología | Rol |
+|---|---|
+| React 19 + Vite | UI + build tool |
+| TypeScript | Tipado estático |
+| React Router v7 | Navegación |
+| TanStack Query | Fetching + caché |
+| Axios | Cliente HTTP |
+| Zustand | Estado global del carrito |
+| shadcn/ui + Tailwind v4 | Componentes + estilos |
+| Framer Motion | Animaciones |
+| Phosphor Icons | Iconografía |
+
+---
+
+## Getting Started
+
+```bash
+git clone https://github.com/tu-usuario/cinespoilers.git
+cd cinespoilers
+npm install
+cp .env.example .env
+# Agrega tu TMDB API key en .env
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Variables de entorno
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+VITE_TMDB_API_KEY=tu_api_key
+VITE_TMDB_BASE_URL=https://api.themoviedb.org/3
+VITE_TMDB_IMAGE_URL=https://image.tmdb.org/t/p
+```
+
+Obtén tu API key gratuita en [themoviedb.org](https://www.themoviedb.org/settings/api).
+
+---
+
+## Project Structure
+
+![Directory](./screenshots/09-directory.png)
+
+---
+
+## Routes
+
+| Path | Descripción |
+|---|---|
+| `/` | Hero + películas en tendencia y cartelera |
+| `/movies` | Catálogo completo con búsqueda y paginación |
+| `/movies/:id` | Detalle + compra de ticket |
+| `*` | 404 |
+
+---
+
+## Autor
+
+**Diego Nina**
+Tecsup — Desarrollo de Aplicaciones Empresariales 2026
