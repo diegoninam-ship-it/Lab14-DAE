@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   ArrowLeft,
   Star,
@@ -7,18 +7,30 @@ import {
   CalendarBlank,
   Ticket,
   FilmSlate,
+  Check,
 } from '@phosphor-icons/react'
+import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getPosterUrl, getBackdropUrl } from '@/lib/tmdb-image'
 import { useMovieDetail } from '@/hooks/useMovies'
+import { useCartStore } from '@/store/useCartStore'
 
 export default function MovieDetail() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { data: movie, isLoading, isError } = useMovieDetail(Number(id))
+  const addItem = useCartStore((state) => state.addItem)
+  const [added, setAdded] = useState(false)
+
+  const handleAddToCart = () => {
+    if (!movie) return
+    addItem(movie)
+    setAdded(true)
+    setTimeout(() => setAdded(false), 2000)
+  }
 
   // ── Error state ──
   if (isError) {
@@ -177,13 +189,37 @@ export default function MovieDetail() {
                   {movie?.overview || 'Sin descripción disponible.'}
                 </p>
 
-                {/* CTA */}
+                {/* CTA con flip animado */}
                 <Button
                   size="lg"
-                  className="cursor-pointer active:scale-[0.98] transition-transform"
+                  onClick={handleAddToCart}
+                  className="cursor-pointer active:scale-[0.98] transition-all min-w-[180px]"
                 >
-                  <Ticket size={16} className="mr-2" />
-                  Comprar ticket
+                  <AnimatePresence mode="wait">
+                    {added ? (
+                      <motion.span
+                        key="added"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        className="flex items-center gap-2"
+                      >
+                        <Check size={16} />
+                        Agregado
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="buy"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        className="flex items-center gap-2"
+                      >
+                        <Ticket size={16} />
+                        Comprar ticket
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
                 </Button>
 
               </div>
